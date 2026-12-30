@@ -1,0 +1,34 @@
+---
+import { Code } from 'astro:components';
+import CopyIcon from './CopyIcon.astro';
+
+interface Item { key: string; label: string; lang: 'python' | 'bash' | 'js'; code: string }
+interface Props { id: string; label: string; items: Item[] }
+const { id, label, items } = Astro.props;
+---
+<div class="code tabs" data-tabs>
+  <div class="tabs__head">
+    <div role="tablist" aria-label={label}>
+      {items.map((it, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${id}-tab-${it.key}`}
+          aria-controls={`${id}-panel-${it.key}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-tab-key={it.key}
+        >{it.label}</button>
+      ))}
+    </div>
+  </div>
+  {items.map((it, i) => (
+    <div role="tabpanel" id={`${id}-panel-${it.key}`} aria-labelledby={`${id}-tab-${it.key}`} hidden={i !== 0}>
+      <button class="copy copy--float" type="button" data-copy={it.code} aria-label={`${it.label} misolini nusxalash`}>
+        <CopyIcon />
+        <span data-copy-label>Nusxalash</span>
+      </button>
+      <Code code={it.code} lang={it.lang} theme="css-variables" />
+    </div>
+  ))}
+</div>

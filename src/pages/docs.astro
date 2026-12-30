@@ -1,0 +1,111 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import CodeTabs from '../components/CodeTabs.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import CopyChip from '../components/CopyChip.astro';
+import { site } from '../data/site';
+import { models } from '../data/models';
+import { curlChat, pythonChat, jsChat, envVars } from '../data/snippets';
+
+const toc = [
+  { id: 'tezkor-boshlash', label: 'Tezkor boshlash' },
+  { id: 'ulanish', label: 'Ulanish ma’lumotlari' },
+  { id: 'misollar', label: 'So‘rov misollari' },
+  { id: 'muhit', label: 'Muhit o‘zgaruvchilari' },
+  { id: 'modellar', label: 'Model ID lari' },
+  { id: 'xavfsizlik', label: 'Kalit xavfsizligi' },
+];
+---
+<MarketingLayout
+  title="UzRouter hujjatlari: OpenAI bilan mos API, curl, Python va JavaScript"
+  description="UzRouter API ga ulanish: base_url, uzr- kalit, curl, Python va JavaScript misollari, OpenAI SDK bilan ishlash."
+  current="docs"
+>
+  <div class="container docs">
+    <nav class="toc" aria-label="Hujjat bo‘limlari">
+      <p>Bu sahifada</p>
+      <ol>
+        {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+      </ol>
+    </nav>
+
+    <article class="doc">
+      <div class="doc__head">
+        <h1>UzRouter API bilan ishlash</h1>
+        <p class="lead"><code>base_url</code> va kalitni almashtirasiz, OpenAI SDK kodi o‘sha qoladi.</p>
+      </div>
+
+      <section id="tezkor-boshlash" aria-labelledby="h-quick">
+        <h2 id="h-quick">Tezkor boshlash</h2>
+        <ol class="plain">
+          <li>Telegramda <a class="link" href={site.telegramUrl}>@{site.telegramHandle}</a> dan <code>uzr-</code> bilan boshlanuvchi kalit oling.</li>
+          <li>OpenAI SDK ni o‘rnating.</li>
+          <li>Quyidagi misollardan birini ishga tushiring.</li>
+        </ol>
+        <CopyChip value="pip install openai" label="pip buyrug‘ini nusxalash" />
+        <CopyChip value="npm install openai" label="npm buyrug‘ini nusxalash" />
+      </section>
+
+      <section id="ulanish" aria-labelledby="h-conn">
+        <h2 id="h-conn">Ulanish ma’lumotlari</h2>
+        <dl class="def">
+          <div><dt>Base URL</dt><dd><code>{site.apiBaseUrl}</code> <span class="fill" data-fill="api-host">haqiqiy manzil e’lon qilinadi</span></dd></div>
+          <div><dt>Kalit</dt><dd><code>Authorization: Bearer uzr-...</code></dd></div>
+          <div><dt>Format</dt><dd>OpenAI Chat Completions, <code>POST /chat/completions</code></dd></div>
+        </dl>
+      </section>
+
+      <section id="misollar" aria-labelledby="h-examples">
+        <h2 id="h-examples">So‘rov misollari</h2>
+        <p>Kalitni kodga yozmang, <code>UZROUTER_API_KEY</code> muhit o‘zgaruvchisidan o‘qing.</p>
+        <CodeTabs
+          id="chat"
+          label="Misol tili"
+          items={[
+            { key: 'curl', label: 'curl', lang: 'bash', code: curlChat() },
+            { key: 'python', label: 'Python', lang: 'python', code: pythonChat() },
+            { key: 'js', label: 'JavaScript', lang: 'js', code: jsChat() },
+          ]}
+        />
+      </section>
+
+      <section id="muhit" aria-labelledby="h-env">
+        <h2 id="h-env">Muhit o‘zgaruvchilari</h2>
+        <p>OpenAI SDK lari shu ikki o‘zgaruvchini o‘zi o‘qiydi, kodni umuman o‘zgartirmasa ham bo‘ladi.</p>
+        <CodeBlock code={envVars()} lang="bash" name=".env" />
+      </section>
+
+      <section id="modellar" aria-labelledby="h-models">
+        <h2 id="h-models">Model ID lari</h2>
+        <p><code>model</code> maydoniga quyidagilardan birini yozing. Narxlar <a class="link" href="/models/">Modellar sahifasida</a>.</p>
+        <CodeBlock code={models.map((m) => m.id).join('\n')} lang="plaintext" name="model" />
+      </section>
+
+      <section id="xavfsizlik" aria-labelledby="h-sec">
+        <h2 id="h-sec">Kalit xavfsizligi</h2>
+        <ul class="plain">
+          <li>Kalitni faqat serverda saqlang, brauzer yoki mobil ilova kodiga qo‘ymang.</li>
+          <li>Har bir loyiha uchun alohida kalit yarating.</li>
+          <li>Kalit oshkor bo‘lsa, kabinetda uni bekor qiling va yangisini oling.</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</MarketingLayout>
+
+<script>
+  /* Marks the TOC link of the section in view. */
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('.toc a').forEach((a) => links.set(a.hash.slice(1), a));
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(e.target.id)?.setAttribute('aria-current', 'true');
+      }
+    },
+    { rootMargin: '-20% 0px -70% 0px' },
+  );
+  document.querySelectorAll<HTMLElement>('.doc section[id]').forEach((s) => io.observe(s));
+</script>

@@ -1,0 +1,25 @@
+---
+import { packages, ratePerUsd } from '../data/packages';
+import { formatInt } from '../scripts/format';
+import { site } from '../data/site';
+
+interface Props { action?: 'telegram' | 'topup' }
+const { action = 'telegram' } = Astro.props;
+const best = Math.min(...packages.map(ratePerUsd));
+---
+<ul class="packages">
+  {packages.map((p) => (
+    <li class="pkg">
+      <p class="pkg__credit">${p.usd} kredit</p>
+      <p class="pkg__price num">{formatInt(p.uzs)} <small>so‘m</small></p>
+      <p class="pkg__rate">
+        1 $ uchun {formatInt(ratePerUsd(p))} so‘m{ratePerUsd(p) === best && <>, <strong>eng arzon kurs</strong></>}
+      </p>
+      {action === 'telegram' ? (
+        <a class="key" href={site.telegramUrl}>${p.usd} paketni so‘rash</a>
+      ) : (
+        <a class="key" href={`/dashboard/topup/?paket=${p.id}`}>${p.usd} paketni tanlash</a>
+      )}
+    </li>
+  ))}
+</ul>

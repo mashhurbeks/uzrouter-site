@@ -1,0 +1,17 @@
+== sloplint (page scope, render tier)
+/                             sloplint: 0 FAIL, 0 WARN, 1 WAIVED, 1 DISMISSED, 3 NOTE
+/models/                      sloplint: 0 FAIL, 0 WARN, 2 WAIVED, 1 DISMISSED, 3 NOTE
+/pricing/                     sloplint: 0 FAIL, 0 WARN, 1 WAIVED, 3 NOTE
+/docs/                        sloplint: 0 FAIL, 0 WARN, 3 WAIVED, 1 DISMISSED, 3 NOTE
+/404                          sloplint: 0 FAIL, 0 WARN, 1 WAIVED, 1 DISMISSED, 3 NOTE
+== sloplint (app scope, render tier)
+/dashboard/?demo              sloplint: 0 FAIL, 0 WARN, 2 DISMISSED, 3 NOTE
+/dashboard/keys/?demo         sloplint: 0 FAIL, 0 WARN, 2 DISMISSED, 3 NOTE
+/dashboard/topup/?demo        sloplint: 0 FAIL, 0 WARN, 2 DISMISSED, 3 NOTE
+/dashboard/settings/?demo     sloplint: 0 FAIL, 0 WARN, 2 DISMISSED, 3 NOTE
+/login/                       sloplint: 0 FAIL, 0 WARN, 2 DISMISSED, 3 NOTE
+/register/                    sloplint: 0 FAIL, 0 WARN, 2 DISMISSED, 3 NOTE
+== e2e
+29 passed, 0 failed; page errors: none
+== axe (11 routes x 2 widths)
+axe violations total: 0

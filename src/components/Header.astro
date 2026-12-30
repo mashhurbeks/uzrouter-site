@@ -1,0 +1,34 @@
+---
+import Wordmark from './Wordmark.astro';
+import { site } from '../data/site';
+
+interface Props { current?: 'models' | 'pricing' | 'docs' | 'home' }
+const { current } = Astro.props;
+const links = [
+  { href: '/models/', label: 'Modellar', key: 'models' },
+  { href: '/pricing/', label: 'Narxlar', key: 'pricing' },
+  { href: '/#qanday-ishlaydi', label: 'Qanday ishlaydi', key: 'how' },
+  { href: '/#faq', label: 'FAQ', key: 'faq' },
+  { href: '/docs/', label: 'Hujjatlar', key: 'docs' },
+];
+---
+<header class="site-header">
+  <div class="container site-header__bar">
+    <Wordmark />
+    <nav class="site-nav" id="site-nav" aria-label="Asosiy menyu">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__signin" href="/login/" data-auth="guest">Kirish</a>
+      <a class="site-header__signin" href="/dashboard/" data-auth="user">Kabinet</a>
+      <a class="key" href={site.telegramUrl}>Telegramda boshlash</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menyuni ochish" data-nav-toggle>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>

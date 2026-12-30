@@ -1,0 +1,80 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import Packages from '../components/Packages.astro';
+import { modelById, requestCost } from '../data/models';
+import { formatCost, formatInt } from '../scripts/format';
+
+const IN = 2000;
+const OUT = 500;
+const examples = ['claude-opus-5.6', 'claude-sonnet-5.6', 'gpt-6.3-astra', 'deepseek-v4.1-flash'].map((id) => {
+  const m = modelById(id)!;
+  const cost = requestCost(m, IN, OUT);
+  return { id, cost, per10: Math.floor(10 / cost) };
+});
+---
+<MarketingLayout
+  title="UzRouter narxlari: so‘mda paketlar va token narxlari"
+  description="UzRouter paketlari 89 000, 169 000 va 329 000 so‘m. Balans dollarda yuritiladi va ishlatilgan tokenlar bo‘yicha yechiladi."
+  current="pricing"
+>
+  <section class="page-hero" aria-labelledby="pricing-title">
+    <div class="container">
+      <h1 id="pricing-title">So‘mda to‘lov, tokenlar bo‘yicha hisob</h1>
+      <p class="lead">Kredit oldindan olinadi. So‘rovlar dollardagi balansdan, modellar jadvalidagi narx bo‘yicha yechiladi.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="pkg-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="pkg-title">Uch paket, bitta kredit</h2>
+        <p class="lead">Paket qancha katta bo‘lsa, 1 dollar kredit shuncha arzon.</p>
+      </div>
+      <Packages />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="calc-title">Bitta so‘rov qancha turadi</h2>
+        <p class="lead">Misol: {formatInt(IN)} kiruvchi va {formatInt(OUT)} chiquvchi token.</p>
+      </div>
+      <p class="formula">Narx = kiruvchi × kiruvchi narxi + chiquvchi × chiquvchi narxi, 1 000 000 ga bo‘lingan</p>
+      <section class="table-wrap" aria-label="So‘rov narxi misollari" tabindex="0">
+        <table class="table">
+          <caption>Hisob modellar jadvalidagi narxlardan olingan. Haqiqiy narx javob uzunligiga bog‘liq.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="r">Bitta so‘rov</th>
+              <th scope="col" class="r">$10 kredit bilan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {examples.map((e) => (
+              <tr>
+                <th scope="row">{e.id}</th>
+                <td class="r price">{formatCost(e.cost)}</td>
+                <td class="r">taxminan {formatInt(e.per10)} ta so‘rov</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rules-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="rules-title">Hisob qoidalari</h2>
+      </div>
+      <dl class="facts facts--across">
+        <div><dt>Balans valyutasi</dt><dd>AQSH dollari; so‘m faqat paket to‘lovida.</dd></div>
+        <div><dt>Obuna</dt><dd>Oylik to‘lov yo‘q, kredit tugaguncha ishlatasiz.</dd></div>
+        <div><dt>To‘lov usuli</dt><dd>Uzcard yoki Humo, Telegram orqali.</dd></div>
+      </dl>
+    </div>
+  </section>
+</MarketingLayout>

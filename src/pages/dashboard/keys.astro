@@ -1,0 +1,96 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import CopyIcon from '../../components/CopyIcon.astro';
+import { KEY_NAME_MAX } from '../../scripts/store';
+---
+<AppLayout title="API kalitlar" current="keys">
+  <div class="page-head">
+    <h1>API kalitlar</h1>
+  </div>
+  <p class="page-intro">Kalitlar <code>uzr-</code> bilan boshlanadi. To‘liq kalit faqat yaratilganda bir marta ko‘rsatiladi, keyin faqat boshi va oxiri qoladi.</p>
+
+  <div data-storage-error hidden>
+    <p class="alert"><strong>Brauzer xotirasi yopiq.</strong> Kalitlarni saqlash uchun localStorage kerak. Maxfiy rejimdan chiqing yoki sayt ma’lumotlariga ruxsat bering.</p>
+  </div>
+
+  <section class="panel" aria-labelledby="create-title" data-needs-storage>
+    <h2 id="create-title">Yangi kalit</h2>
+    <form class="inline-form" data-create-key novalidate>
+      <div class="field">
+        <label for="key-name">Kalit nomi</label>
+        <input class="input" id="key-name" name="name" type="text" maxlength={KEY_NAME_MAX} required autocomplete="off" placeholder="telegram-bot" aria-describedby="key-name-help" />
+        <p class="help" id="key-name-help">Kalit qayerda ishlatilishini eslatadi, masalan server yoki bot nomi.</p>
+      </div>
+      <button class="key key--primary" type="submit">Kalit yaratish</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="list-title" data-needs-storage>
+    <div class="section-head">
+      <h2 id="list-title">Kalitlar ro‘yxati</h2>
+      <p data-keys-summary></p>
+    </div>
+    <section class="table-wrap" aria-label="API kalitlar ro‘yxati" tabindex="0">
+      <table class="table table--dense table--stack">
+        <thead>
+          <tr>
+            <th scope="col">Nomi</th>
+            <th scope="col">Kalit</th>
+            <th scope="col">Yaratilgan</th>
+            <th scope="col">Oxirgi so‘rov</th>
+            <th scope="col">Holat</th>
+            <th scope="col"><span class="visually-hidden">Amal</span></th>
+          </tr>
+        </thead>
+        <tbody data-keys>
+          {[1, 2].map(() => (
+            <tr aria-hidden="true">
+              <td><span class="skeleton skeleton--w1"></span></td>
+              <td><span class="skeleton skeleton--w1"></span></td>
+              <td><span class="skeleton skeleton--w2"></span></td>
+              <td><span class="skeleton skeleton--w2"></span></td>
+              <td><span class="skeleton skeleton--w2"></span></td>
+              <td></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+    <div class="empty" data-keys-empty hidden>
+      <p><strong>Hali kalit yo‘q.</strong> API so‘rovlari kalit bilan yuboriladi. Yuqoridagi maydonga nom yozib, birinchi kalitni yarating.</p>
+    </div>
+  </section>
+
+  <dialog id="key-created" aria-labelledby="key-created-title">
+    <div class="dialog__body">
+      <h2 id="key-created-title">Kalit yaratildi</h2>
+      <p>Kalitni hozir nusxalab, xavfsiz joyda saqlang. Bu oynani yopganingizdan keyin u boshqa ko‘rsatilmaydi.</p>
+      <div class="key-reveal">
+        <code data-new-key></code>
+        <button class="key key--sm" type="button" data-copy="" data-copy-new>
+          <CopyIcon />
+          <span data-copy-label>Kalitni nusxalash</span>
+        </button>
+      </div>
+      <p class="help">Demo kalit: u haqiqiy API da ishlamaydi.</p>
+    </div>
+    <form method="dialog" class="dialog__actions">
+      <button class="key key--primary" type="submit">Saqladim, yopish</button>
+    </form>
+  </dialog>
+
+  <dialog id="key-revoke" aria-labelledby="key-revoke-title">
+    <div class="dialog__body">
+      <h2 id="key-revoke-title">Kalitni bekor qilasizmi?</h2>
+      <p><strong data-revoke-name></strong> kaliti bilan yuborilgan so‘rovlar darhol rad etiladi. Bu amalni qaytarib bo‘lmaydi; kerak bo‘lsa yangi kalit yaratasiz.</p>
+    </div>
+    <form method="dialog" class="dialog__actions">
+      <button class="key" type="submit" value="cancel">Ortga</button>
+      <button class="key key--danger" type="submit" value="revoke" data-revoke-confirm>Kalitni bekor qilish</button>
+    </form>
+  </dialog>
+</AppLayout>
+
+<script>
+  import '../../scripts/keys';
+</script>

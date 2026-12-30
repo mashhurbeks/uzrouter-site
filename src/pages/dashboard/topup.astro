@@ -1,0 +1,105 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import CopyIcon from '../../components/CopyIcon.astro';
+import { packages, ratePerUsd } from '../../data/packages';
+import { site } from '../../data/site';
+import { formatInt } from '../../scripts/format';
+---
+<AppLayout title="Balansni to‘ldirish" current="topup">
+  <div class="page-head">
+    <h1>Balansni to‘ldirish</h1>
+    <p>Joriy balans: <b class="num" data-current-balance>…</b></p>
+  </div>
+
+  <div data-storage-error hidden>
+    <p class="alert"><strong>Brauzer xotirasi yopiq.</strong> Buyurtmalarni saqlash uchun localStorage kerak.</p>
+  </div>
+
+  <section class="panel" aria-labelledby="choose-title" data-needs-storage>
+    <h2 id="choose-title">Paket tanlang</h2>
+    <form class="order" data-topup-form>
+      <fieldset class="options">
+        <legend>Kredit va so‘mdagi narxi</legend>
+        <div class="options__grid">
+        {packages.map((p, i) => (
+          <>
+            <input type="radio" name="paket" id={`pkg-${p.id}`} value={p.id} checked={i === 1} />
+            <label for={`pkg-${p.id}`}>
+              <span class="opt__credit">${p.usd} kredit</span>
+              <span class="opt__price">{formatInt(p.uzs)} so‘m</span>
+              <span class="opt__rate">1 $ uchun {formatInt(ratePerUsd(p))} so‘m</span>
+            </label>
+          </>
+        ))}
+        </div>
+      </fieldset>
+      <div class="form-actions">
+        <button class="key key--primary" type="submit">Buyurtma yaratish</button>
+        <p class="help">Buyurtma raqami Telegramdagi to‘lovni kabinetdagi hisob bilan bog‘laydi.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="pending-title" data-pending hidden>
+    <div class="panel__head">
+      <h2 id="pending-title">Buyurtma <span class="mono" data-order-code></span></h2>
+      <p>Holat: <b data-order-status>To‘lov kutilmoqda</b></p>
+    </div>
+    <dl class="order__meta">
+      <div><dt>O‘tkaziladigan summa</dt><dd data-order-uzs></dd></div>
+      <div><dt>Balansga qo‘shiladi</dt><dd data-order-usd></dd></div>
+    </dl>
+    <div class="order">
+      <ol>
+        <li>Telegramda <a class="link" href={site.telegramUrl}>@{site.telegramHandle}</a> ga yozing.</li>
+        <li>
+          Quyidagi xabarni yuboring:
+          <pre class="message" data-order-message></pre>
+          <button class="key key--sm" type="button" data-copy="" data-copy-message>
+            <CopyIcon />
+            <span data-copy-label>Xabarni nusxalash</span>
+          </button>
+        </li>
+        <li>Javobda karta raqamini olasiz. Uzcard yoki Humo kartadan <b data-order-uzs-inline></b> o‘tkazing.</li>
+        <li>To‘lov chekini o‘sha chatga yuboring. Tasdiqlangach kredit balansga qo‘shiladi.</li>
+      </ol>
+      <div class="form-actions">
+        <a class="key key--primary" href={site.telegramUrl}>Telegramni ochish</a>
+        <button class="key" type="button" data-order-cancel>Buyurtmani bekor qilish</button>
+      </div>
+      <div class="demo-actions">
+        <p>Demo: haqiqiy hayotda to‘lovni administrator tasdiqlaydi. Bu tugma o‘sha tasdiqni shu brauzerda simulyatsiya qiladi.</p>
+        <button class="key key--sm" type="button" data-order-confirm>Tasdiqlashni simulyatsiya qilish</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="history-title" data-needs-storage>
+    <div class="section-head">
+      <h2 id="history-title">To‘lovlar tarixi</h2>
+    </div>
+    <section class="table-wrap" aria-label="To‘lovlar tarixi jadvali" tabindex="0">
+      <table class="table table--dense table--stack">
+        <thead>
+          <tr>
+            <th scope="col">Buyurtma</th>
+            <th scope="col">Sana</th>
+            <th scope="col" class="r">Kredit</th>
+            <th scope="col" class="r">Summa</th>
+            <th scope="col">Holat</th>
+          </tr>
+        </thead>
+        <tbody data-history>
+          <tr aria-hidden="true"><td><span class="skeleton skeleton--w1"></span></td><td><span class="skeleton skeleton--w1"></span></td><td><span class="skeleton skeleton--w2"></span></td><td><span class="skeleton skeleton--w2"></span></td><td><span class="skeleton skeleton--w2"></span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="empty" data-history-empty hidden>
+      <p><strong>Hali to‘lov yo‘q.</strong> Paket tanlab buyurtma yaratsangiz, u shu yerda holati bilan ko‘rinadi.</p>
+    </div>
+  </section>
+</AppLayout>
+
+<script>
+  import '../../scripts/topup';
+</script>

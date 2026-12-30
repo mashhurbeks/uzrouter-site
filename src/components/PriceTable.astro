@@ -1,0 +1,62 @@
+---
+import { models } from '../data/models';
+import { formatUsd } from '../scripts/format';
+import CopyIcon from './CopyIcon.astro';
+
+interface Props {
+  current?: string;
+  copyIds?: boolean;
+  caption?: string;
+  label?: string;
+  showSource?: boolean;
+}
+const {
+  current = 'claude-opus-5.6',
+  copyIds = false,
+  caption = 'AQSH dollarida, 1 million token uchun. Rasmiy narx: model ishlab chiquvchisi e’lon qilgan narx, taqqoslash uchun.',
+  showSource = true,
+  label = 'Modellar va narxlar jadvali',
+} = Astro.props;
+---
+<section class="table-wrap" aria-label={label} tabindex="0">
+  <table class="table table--prices table--stack" data-price-table>
+    <caption>{caption}{showSource && <> Manba va sana: <span class="fill" data-fill="official-price-source">provayder narx sahifasi, sana kiritiladi</span></>}</caption>
+    <thead>
+      <tr>
+        <td colspan="2"></td>
+        <th scope="colgroup" colspan="2"><span>UzRouter narxi</span></th>
+        <th scope="colgroup" colspan="2"><span>Rasmiy narx</span></th>
+      </tr>
+      <tr>
+        <th scope="col" class="sticky">Model</th>
+        <th scope="col" class="provider">Provayder</th>
+        <th scope="col" class="r">Kiruvchi</th>
+        <th scope="col" class="r">Chiquvchi</th>
+        <th scope="col" class="r">Kiruvchi</th>
+        <th scope="col" class="r">Chiquvchi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {models.map((m) => (
+        <tr data-model={m.id} class:list={{ 'is-current': m.id === current }}>
+          <th scope="row" class="sticky">
+            {copyIds ? (
+              <span class="model-cell">
+                {m.id}
+                <button class="copy copy--paper" type="button" data-copy={m.id} aria-label={`${m.id} nomini nusxalash`}>
+                  <CopyIcon />
+                  <span data-copy-label class="visually-hidden">Nusxalash</span>
+                </button>
+              </span>
+            ) : m.id}
+          </th>
+          <td class="provider" data-label="Provayder">{m.provider}</td>
+          <td class="r price" data-label="Kiruvchi">{formatUsd(m.input)}</td>
+          <td class="r price" data-label="Chiquvchi">{formatUsd(m.output)}</td>
+          <td class="r official" data-label="Rasmiy, kiruvchi">{formatUsd(m.officialInput)}</td>
+          <td class="r official" data-label="Rasmiy, chiquvchi">{formatUsd(m.officialOutput)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>

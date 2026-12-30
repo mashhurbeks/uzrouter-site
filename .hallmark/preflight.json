@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-12-30",
+  "findings": {
+    "fonts": "none (fresh project; @fontsource-variable/inter installed by me earlier, removed before build)",
+    "palette": "none",
+    "motion": "none",
+    "spacing": "none",
+    "framework": "Astro 7.5 static output (package.json)"
+  },
+  "preserve": [],
+  "introduce": ["theme Cobalt (deal 3/3)", "tokens.css + base.css from scaffold", "app-scope type scale for dashboard screens", "gates and sweep"]
+}

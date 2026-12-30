@@ -1,0 +1,65 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Wordmark from '../components/Wordmark.astro';
+import { STORAGE_KEY } from '../scripts/store';
+
+interface Props {
+  title: string;
+  current: 'overview' | 'keys' | 'topup' | 'settings';
+}
+const { title, current } = Astro.props;
+const tabs = [
+  { href: '/dashboard/', label: 'Umumiy', key: 'overview' },
+  { href: '/dashboard/keys/', label: 'API kalitlar', key: 'keys' },
+  { href: '/dashboard/topup/', label: 'Balans', key: 'topup' },
+  { href: '/dashboard/settings/', label: 'Sozlamalar', key: 'settings' },
+];
+---
+<BaseLayout title={`UzRouter kabineti: ${title} (demo)`} description="UzRouter kabineti, demo rejim." bodyClass="app" noindex>
+  <Fragment slot="head">
+    <script is:inline define:vars={{ key: STORAGE_KEY }}>
+      if (document.documentElement.dataset.session !== 'user') {
+        var hasStore = true;
+        try { localStorage.getItem(key); } catch (e) { hasStore = false; }
+        if (new URLSearchParams(location.search).has('demo')) {
+          window.__uzrAutoDemo = true;
+          document.documentElement.dataset.session = 'user';
+        } else if (hasStore) {
+          location.replace('/login/?next=' + encodeURIComponent(location.pathname + location.search));
+        }
+      }
+    </script>
+    <style is:global>
+      @import url("../styles/app.css");
+    </style>
+  </Fragment>
+  <header class="app-bar">
+    <div class="container app-bar__row">
+      <Wordmark href="/dashboard/" />
+      <nav class="app-tabs" aria-label="Kabinet bo‘limlari">
+        {tabs.map((t) => (
+          <a href={t.href} aria-current={current === t.key ? 'page' : undefined}>{t.label}</a>
+        ))}
+      </nav>
+      <div class="app-bar__meta">
+        <a class="app-bar__docs" href="/docs/">Hujjatlar</a>
+        <span class="app-bar__balance"><span>Balans </span><b data-bar-balance>…</b></span>
+        <span class="app-bar__user" data-bar-user></span>
+        <button class="key key--sm" type="button" data-signout>Chiqish</button>
+      </div>
+    </div>
+  </header>
+  <aside class="demo-note" aria-label="Demo rejim haqida">
+      <div class="container demo-note__row">
+        <p><strong>Demo rejim.</strong> Balans, kalitlar va so‘rovlar namunaviy; ular faqat shu brauzerda saqlanadi va haqiqiy API ga ulanmagan.</p>
+        <button class="key key--sm" type="button" data-reset-demo>Demo ma’lumotlarni tiklash</button>
+      </div>
+  </aside>
+  <main id="main" class="container app-main">
+    <noscript><p class="alert"><strong>JavaScript o‘chirilgan.</strong> Demo kabinet brauzerda ishlaydi, uni ko‘rish uchun JavaScript kerak.</p></noscript>
+    <slot />
+  </main>
+  <script>
+    import '../scripts/app-shell';
+  </script>
+</BaseLayout>

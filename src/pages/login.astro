@@ -1,0 +1,29 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+---
+<AuthLayout title="UzRouter: hisobga kirish" description="UzRouter kabinetiga kirish: balans, API kalitlar va so‘rovlar.">
+  <h1>Hisobga kirish</h1>
+  <p class="note"><strong>Demo.</strong> Kirish hali serverga ulanmagan: istalgan email va parol bilan kirasiz, parol saqlanmaydi, ma’lumotlar faqat shu brauzerda qoladi.</p>
+  <form data-auth="login" data-endpoint="" novalidate>
+    <div class="field">
+      <label for="l-email">Email</label>
+      <input class="input" id="l-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="l-email-help" />
+      <p class="help" id="l-email-help"></p>
+    </div>
+    <div class="field">
+      <label for="l-password">Parol</label>
+      <input class="input" id="l-password" name="password" type="password" autocomplete="current-password" required aria-describedby="l-password-help" />
+      <p class="help" id="l-password-help"></p>
+    </div>
+    <button class="key key--primary" type="submit">Kirish</button>
+  </form>
+  <div class="auth__alt">
+    <button class="key" type="button" data-demo-login>Demo hisob bilan kirish</button>
+    <p>Hisobingiz yo‘qmi? <a class="link" href="/register/">Ro‘yxatdan o‘ting</a></p>
+    <p>Parol bo‘yicha savol bo‘lsa, Telegramda yozing.</p>
+  </div>
+</AuthLayout>
+
+<script>
+  import '../scripts/auth';
+</script>

@@ -1,0 +1,46 @@
+---
+import { Code } from 'astro:components';
+import type { ShikiTransformer } from 'shiki';
+import CopyIcon from './CopyIcon.astro';
+
+interface Props {
+  code: string;
+  lang: 'python' | 'bash' | 'js' | 'json' | 'plaintext';
+  name: string;
+  highlight?: number[];
+  /** Marks the string token holding this model id so a script can swap it. */
+  swapModel?: string;
+  id?: string;
+  class?: string;
+}
+const { code, lang, name, highlight = [], swapModel, id, class: extra } = Astro.props;
+
+const transformers: ShikiTransformer[] = [
+  {
+    name: 'uzrouter-marks',
+    pre(node) {
+      node.properties['aria-label'] = `${name} kodi`;
+    },
+    line(node, line) {
+      if (highlight.includes(line)) this.addClassToHast(node, 'hl');
+    },
+    span(node) {
+      if (!swapModel) return;
+      const text = node.children[0];
+      if (text && text.type === 'text' && text.value.includes(swapModel)) {
+        node.properties['data-model-token'] = '';
+      }
+    },
+  },
+];
+---
+<div class:list={['code', extra]} id={id}>
+  <div class="code__bar">
+    <span class="code__name">{name}</span>
+    <button class="copy" type="button" data-copy={code} aria-label={`${name} kodini nusxalash`}>
+      <CopyIcon />
+      <span data-copy-label>Nusxalash</span>
+    </button>
+  </div>
+  <Code code={code} lang={lang} theme="css-variables" transformers={transformers} />
+</div>

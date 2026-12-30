@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Wordmark from '../components/Wordmark.astro';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<BaseLayout title={title} description={description} bodyClass="app">
+  <Fragment slot="head">
+    <style is:global>
+      @import url("../styles/app.css");
+    </style>
+  </Fragment>
+  <div class="auth">
+    <header class="container auth__top">
+      <Wordmark />
+      <a class="link" href="/docs/">Hujjatlar</a>
+    </header>
+    <main id="main" class="container auth__main">
+      <div class="auth__card">
+        <slot />
+      </div>
+    </main>
+    <footer class="container auth__foot">
+      <p>UzRouter beta bosqichida. Savollar uchun Telegram: <a class="link" href="https://t.me/heracula">@heracula</a></p>
+    </footer>
+  </div>
+</BaseLayout>

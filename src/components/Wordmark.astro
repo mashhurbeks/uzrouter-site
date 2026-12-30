@@ -1,0 +1,11 @@
+---
+interface Props { href?: string }
+const { href = '/' } = Astro.props;
+---
+<a class="wordmark" href={href} aria-label="UzRouter, bosh sahifa">
+  <svg class="wordmark__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor"></rect>
+    <path class="wordmark__u" d="M8 6.5v6.25a4 4 0 0 0 8 0V6.5" stroke-width="2.2" stroke-linecap="round"></path>
+  </svg>
+  <span>UzRouter</span>
+</a>

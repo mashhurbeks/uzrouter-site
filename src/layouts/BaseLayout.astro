@@ -1,0 +1,46 @@
+---
+import '@fontsource/familjen-grotesk/500.css';
+import '@fontsource/familjen-grotesk/600.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import { STORAGE_KEY } from '../scripts/store';
+
+interface Props {
+  title: string;
+  description: string;
+  bodyClass?: string;
+  noindex?: boolean;
+}
+const { title, description, bodyClass, noindex = false } = Astro.props;
+---
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline define:vars={{ key: STORAGE_KEY }}>
+      document.documentElement.classList.add('js');
+      try {
+        var s = JSON.parse(localStorage.getItem(key) || 'null');
+        if (s && s.user) document.documentElement.dataset.session = 'user';
+      } catch (e) {}
+    </script>
+    <slot name="head" />
+    <style is:global>
+      @import url("../styles/site.css");
+    </style>
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Asosiy qismga o‘tish</a>
+    <slot />
+    <div id="live-region" class="visually-hidden" aria-live="polite"></div>
+    <script>
+      import '../scripts/ui';
+    </script>
+  </body>
+</html>

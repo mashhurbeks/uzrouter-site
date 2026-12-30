@@ -1,0 +1,94 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+const skeletonRows = Array.from({ length: 6 });
+---
+<AppLayout title="Umumiy ko‘rinish" current="overview">
+  <div class="page-head">
+    <h1>Umumiy ko‘rinish</h1>
+  </div>
+
+  <div data-storage-error hidden>
+    <p class="alert"><strong>Brauzer xotirasi yopiq.</strong> Demo ma’lumotlar localStorage da saqlanadi, bu brauzerda u ruxsat etilmagan. Maxfiy rejimdan chiqing yoki sayt ma’lumotlariga ruxsat bering.</p>
+  </div>
+
+  <div class="overview">
+    <section class="panel stat" aria-labelledby="balance-label">
+      <h2 class="stat__label" id="balance-label">Balans</h2>
+      <p class="stat__figure" data-balance><span class="skeleton skeleton--fig"></span></p>
+      <p class="stat__note" data-balance-note><span class="skeleton skeleton--w1"></span></p>
+      <dl class="stat__list">
+        <div><dt>30 kunlik xarajat</dt><dd data-spent>…</dd></div>
+        <div><dt>So‘rovlar</dt><dd data-count>…</dd></div>
+        <div><dt>Faol kalitlar</dt><dd data-keys>…</dd></div>
+      </dl>
+      <a class="key key--primary" href="/dashboard/topup/">Balansni to‘ldirish</a>
+    </section>
+
+    <section class="panel" aria-labelledby="usage-title">
+      <div class="panel__head">
+        <h2 id="usage-title">Kunlik xarajat</h2>
+        <p>So‘nggi 30 kun, dollarda</p>
+      </div>
+      <div class="chart" data-chart>
+        <span class="skeleton skeleton--chart"></span>
+      </div>
+      <p class="chart__readout" data-readout aria-hidden="true"></p>
+      <ul class="chart__legend" aria-hidden="true">
+        <li><span class="swatch"></span>Ish kunlari</li>
+        <li><span class="swatch swatch--weekend"></span>Dam olish kunlari</li>
+      </ul>
+      <details class="disclosure">
+        <summary>Jadval ko‘rinishida</summary>
+        <section class="table-wrap" aria-label="Kunlik xarajat jadvali" tabindex="0">
+          <table class="table table--dense">
+            <thead><tr><th scope="col">Sana</th><th scope="col" class="r">So‘rovlar</th><th scope="col" class="r">Xarajat</th></tr></thead>
+            <tbody data-daily></tbody>
+          </table>
+        </section>
+      </details>
+    </section>
+  </div>
+
+  <section aria-labelledby="requests-title">
+    <div class="section-head">
+      <h2 id="requests-title">So‘nggi so‘rovlar</h2>
+      <p>Har bir so‘rov narxi modellar jadvalidagi narx bo‘yicha hisoblangan</p>
+    </div>
+    <section class="table-wrap" aria-label="So‘nggi so‘rovlar jadvali" tabindex="0">
+      <table class="table table--dense table--stack">
+        <thead>
+          <tr>
+            <th scope="col">Vaqt</th>
+            <th scope="col">Model</th>
+            <th scope="col">Kalit</th>
+            <th scope="col" class="r">Kiruvchi</th>
+            <th scope="col" class="r">Chiquvchi</th>
+            <th scope="col" class="r">Narx</th>
+            <th scope="col">Holat</th>
+          </tr>
+        </thead>
+        <tbody data-requests>
+          {skeletonRows.map(() => (
+            <tr aria-hidden="true">
+              <td><span class="skeleton skeleton--w1"></span></td>
+              <td><span class="skeleton skeleton--w1"></span></td>
+              <td><span class="skeleton skeleton--w2"></span></td>
+              <td><span class="skeleton skeleton--w2"></span></td>
+              <td><span class="skeleton skeleton--w2"></span></td>
+              <td><span class="skeleton skeleton--w2"></span></td>
+              <td><span class="skeleton skeleton--w2"></span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+    <div class="empty" data-requests-empty hidden>
+      <p><strong>Hali so‘rov yo‘q.</strong> Birinchi so‘rovdan keyin bu yerda vaqti, modeli va narxi ko‘rinadi.</p>
+      <a class="link" href="/docs/">Birinchi so‘rov misoli</a>
+    </div>
+  </section>
+</AppLayout>
+
+<script>
+  import '../../scripts/dashboard';
+</script>

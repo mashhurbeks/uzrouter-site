@@ -1,0 +1,39 @@
+[
+ {
+  "shape": "price ledger (custom fingerprint; drawn Stat-Led swapped)",
+  "theme": "cobalt",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "stage",
+  "nav": "three-part bar",
+  "footer": "letter close",
+  "imagery": "the product (code, price table), no photographs",
+  "photos": [],
+  "entry": "model tray swaps the snippet",
+  "fingerprint": {
+   "heading": "hanging",
+   "body": "full-bleed table and three across",
+   "divider": "hairline and one paper band",
+   "button": "keycaps, one cobalt primary",
+   "image": "none",
+   "reveal": "none"
+  },
+  "sections": [
+   "hero",
+   "table",
+   "steps",
+   "band of package figures",
+   "FAQ rows",
+   "footer letter"
+  ],
+  "signature": "one snippet with the model swapped on a key tray, its price read out beneath",
+  "waived": [
+   "47b",
+   "39b",
+   "44c",
+   "78"
+  ],
+  "prompt": "UzRouter: API router for Uzbekistan, one key for Claude/GPT/Gemini/DeepSeek/GLM, pay in so‘m via Telegram; full product site with demo dashboard",
+  "date": "2026-12-30",
+  "mode": "build"
+ }
+]

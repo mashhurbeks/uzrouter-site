@@ -1,0 +1,82 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+---
+<AppLayout title="Sozlamalar" current="settings">
+  <div class="page-head">
+    <h1>Sozlamalar</h1>
+  </div>
+
+  <div data-storage-error hidden>
+    <p class="alert"><strong>Brauzer xotirasi yopiq.</strong> Sozlamalarni saqlash uchun localStorage kerak.</p>
+  </div>
+
+  <div class="settings" data-needs-storage>
+    <section class="panel" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profil</h2>
+      <form class="form-grid" data-profile novalidate>
+        <div class="field">
+          <label for="p-name">Ism</label>
+          <input class="input" id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-help" />
+          <p class="help" id="p-name-help"></p>
+        </div>
+        <div class="field">
+          <label for="p-email">Email</label>
+          <input class="input" id="p-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="p-email-help" />
+          <p class="help" id="p-email-help"></p>
+        </div>
+        <div class="field span-2">
+          <label for="p-telegram">Telegram username <span class="opt">(ixtiyoriy)</span></label>
+          <input class="input" id="p-telegram" name="telegram" type="text" autocomplete="off" placeholder="@username" aria-describedby="p-telegram-help" />
+          <p class="help" id="p-telegram-help">To‘lovlar bo‘yicha siz bilan shu akkaunt orqali bog‘lanamiz.</p>
+        </div>
+        <div class="form-actions span-2">
+          <button class="key key--primary" type="submit">Profilni saqlash</button>
+          <p class="status" role="status" data-profile-status></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="alerts-title">
+      <h2 id="alerts-title">Balans eslatmasi</h2>
+      <form class="form-grid" data-alerts novalidate>
+        <label class="check span-2">
+          <input id="a-on" name="lowBalanceAlert" type="checkbox" />
+          <span>Balans belgilangan miqdordan kam bo‘lsa, Telegramda eslatish</span>
+        </label>
+        <div class="field">
+          <label for="a-threshold">Chegara, $</label>
+          <input class="input" id="a-threshold" name="lowBalanceThreshold" type="number" inputmode="decimal" min="0.5" max="100" step="0.5" aria-describedby="a-threshold-help" />
+          <p class="help" id="a-threshold-help">0.5 dan 100 gacha.</p>
+        </div>
+        <div class="form-actions span-2">
+          <button class="key" type="submit">Eslatmani saqlash</button>
+          <p class="status" role="status" data-alerts-status></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="demo-title">
+      <h2 id="demo-title">Demo ma’lumotlar</h2>
+      <p>Tiklash namunaviy so‘rovlar, kalitlar va to‘lovlarni qaytadan yaratadi, profil qoladi. O‘chirish hammasini, profilni ham shu brauzerdan olib tashlaydi.</p>
+      <div class="danger-row">
+        <button class="key" type="button" data-reset-demo-inline>Demo ma’lumotlarni tiklash</button>
+        <button class="key key--danger" type="button" data-clear-open>Hammasini o‘chirish</button>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="clear-dialog" aria-labelledby="clear-title">
+    <div class="dialog__body">
+      <h2 id="clear-title">Hammasini o‘chirasizmi?</h2>
+      <p>Profil, kalitlar va to‘lovlar tarixi shu brauzerdan o‘chadi va siz hisobdan chiqasiz. Bu amalni qaytarib bo‘lmaydi.</p>
+    </div>
+    <form method="dialog" class="dialog__actions">
+      <button class="key" type="submit" value="cancel">Ortga</button>
+      <button class="key key--danger" type="submit" value="clear">Ha, o‘chirish</button>
+    </form>
+  </dialog>
+</AppLayout>
+
+<script>
+  import '../../scripts/settings';
+</script>

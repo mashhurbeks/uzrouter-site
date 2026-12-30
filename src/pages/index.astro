@@ -1,0 +1,155 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import CopyChip from '../components/CopyChip.astro';
+import PriceTable from '../components/PriceTable.astro';
+import Packages from '../components/Packages.astro';
+import { models, modelById } from '../data/models';
+import { packages } from '../data/packages';
+import { site } from '../data/site';
+import { heroPython, DEFAULT_MODEL } from '../data/snippets';
+import { formatInt, formatUsd } from '../scripts/format';
+
+const start = modelById(DEFAULT_MODEL)!;
+const trayLabels: Record<string, string> = {
+  'claude-opus-5.6': 'Opus',
+  'claude-sonnet-5.6': 'Sonnet',
+  'gpt-6.3-astra': 'GPT',
+  'gemini-4-carbon': 'Gemini',
+  'glm-5.4': 'GLM',
+  'deepseek-v4.1-flash': 'DeepSeek',
+  'kimi-k3.1-pro': 'Kimi',
+};
+const priceData = JSON.stringify(models);
+const fieldId = (id: string) => `hm-${id.replace(/\./g, '-')}`;
+const ten = packages.find((p) => p.usd === 10)!;
+---
+<MarketingLayout
+  title="UzRouter: Claude, GPT va Gemini uchun bitta API kalit, to‘lov so‘mda"
+  description="OpenAI bilan mos API. Claude, GPT, Gemini, DeepSeek, GLM va Kimi modellari bitta kalit bilan, to‘lov Uzcard yoki Humo orqali so‘mda."
+  current="home"
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-title">Barcha AI modellarga bitta kalit, so‘mda to‘lov</h1>
+        <p class="lead">OpenAI bilan mos API; Uzcard yoki Humo bilan to‘laysiz, Visa kerak emas.</p>
+        <div class="hero__actions">
+          <a class="key key--primary" href={site.telegramUrl}>Telegramda boshlash</a>
+          <a class="key" href="#modellar">Narxlarni ko‘rish</a>
+        </div>
+        <p class="hero__terms">Balans {formatInt(packages[0].uzs)} so‘mdan, oylik obuna yo‘q.</p>
+      </div>
+
+      <div class="hero__visual" data-model-switch data-prices={priceData}>
+        <fieldset class="tray">
+          <legend>Model</legend>
+          {models.map((m) => (
+            <>
+              <input type="radio" name="hero-model" id={fieldId(m.id)} value={m.id} checked={m.id === DEFAULT_MODEL} />
+              <label for={fieldId(m.id)}>{trayLabels[m.id]}</label>
+            </>
+          ))}
+        </fieldset>
+        <CodeBlock code={heroPython()} lang="python" name="main.py" highlight={[4, 9]} swapModel={DEFAULT_MODEL} />
+        <div class="readout" aria-live="polite">
+          <dl class="readout__lead">
+            <div><dt>Kiruvchi, 1M token</dt><dd data-out="input">{formatUsd(start.input)}</dd></div>
+            <div><dt>Chiquvchi, 1M token</dt><dd data-out="output">{formatUsd(start.output)}</dd></div>
+          </dl>
+          <p class="readout__ref">Rasmiy narx: <span data-out="official">{formatUsd(start.officialInput)} va {formatUsd(start.officialOutput)}</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modellar" aria-labelledby="models-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="models-title">Bitta kalit bilan yettita model</h2>
+        <p class="lead">Narx 1 million token uchun, dollarda; balansdan faqat ishlatilgani yechiladi.</p>
+      </div>
+      <PriceTable />
+    </div>
+  </section>
+
+  <section class="section section--l" id="qanday-ishlaydi" aria-labelledby="how-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="how-title">Telegramdan birinchi so‘rovgacha</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Telegramda yozing</h3>
+          <p>Paketni tanlang va savollaringizni shu yerda bering.</p>
+          <div class="chip"><code>t.me/{site.telegramHandle}</code><a class="copy copy--paper" href={site.telegramUrl}>Ochish</a></div>
+        </li>
+        <li>
+          <h3>So‘mda to‘lang</h3>
+          <p>Uzcard yoki Humo kartadan o‘tkazing, kredit balansga qo‘shiladi.</p>
+          <div class="chip"><code>${ten.usd} = {formatInt(ten.uzs)} so‘m</code></div>
+        </li>
+        <li>
+          <h3>Kalitni oling va ishlating</h3>
+          <p><code>uzr-</code> bilan boshlanuvchi kalitni oling, <code>base_url</code> ni almashtiring.</p>
+          <CopyChip value={site.apiBaseUrl} label="Base URL ni nusxalash" />
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="narxlar" aria-labelledby="packages-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="packages-title">So‘mda to‘lang, dollarda ishlating</h2>
+        <p class="lead">Kredit AQSH dollarida yuritiladi va yuqoridagi narxlar bo‘yicha yechiladi.</p>
+      </div>
+      <Packages />
+    </div>
+  </section>
+
+  <section class="section section--l" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="faq-title">To‘lashdan oldingi savollar</h2>
+      </div>
+      <dl class="facts facts--qa">
+        <div><dt>Visa yoki Mastercard kerakmi?</dt><dd>Yo‘q, Uzcard yoki Humo karta yetarli.</dd></div>
+        <div><dt>Qaysi kartalar qabul qilinadi?</dt><dd>Uzcard va Humo; tafsilotlar Telegramda.</dd></div>
+        <div><dt>Balans tugasa nima bo‘ladi?</dt><dd>So‘rovlar to‘xtaydi, kalitlar qoladi. Avtomatik yechish yo‘q.</dd></div>
+        <div><dt>Pulni qaytarib olsa bo‘ladimi?</dt><dd>Ishlatilmagan balans bo‘yicha Telegramda yozing.</dd></div>
+        <div><dt>Qaysi modellar bor?</dt><dd>Yettita: Claude, GPT, Gemini, GLM, DeepSeek va Kimi. <a class="link" href="/models/">Jadval</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+</MarketingLayout>
+
+<script>
+  import { formatUsd } from '../scripts/format';
+  import type { Model } from '../data/models';
+
+  const root = document.querySelector<HTMLElement>('[data-model-switch]');
+  if (root) {
+    const prices: Model[] = JSON.parse(root.dataset.prices ?? '[]');
+    const token = root.querySelector<HTMLElement>('[data-model-token]');
+    const copyBtn = root.querySelector<HTMLButtonElement>('.code [data-copy]');
+    const baseCode = copyBtn?.dataset.copy ?? '';
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`);
+    const rows = document.querySelectorAll<HTMLTableRowElement>('[data-price-table] tbody tr');
+
+    root.addEventListener('change', (e) => {
+      const input = e.target as HTMLInputElement;
+      if (input.name !== 'hero-model') return;
+      const m = prices.find((p) => p.id === input.value);
+      if (!m) return;
+      if (token) token.textContent = `"${m.id}"`;
+      if (copyBtn) copyBtn.dataset.copy = baseCode.replace(/model="[^"]+"/, `model="${m.id}"`);
+      const i = out('input'), o = out('output'), off = out('official');
+      if (i) i.textContent = formatUsd(m.input);
+      if (o) o.textContent = formatUsd(m.output);
+      if (off) off.textContent = `${formatUsd(m.officialInput)} va ${formatUsd(m.officialOutput)}`;
+      rows.forEach((r) => r.classList.toggle('is-current', r.dataset.model === m.id));
+    });
+  }
+</script>

@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+import { formatDate } from '../scripts/format';
+
+interface Props { afterBand?: boolean }
+const { afterBand = false } = Astro.props;
+const built = new Date();
+const iso = built.toISOString().slice(0, 10);
+---
+<footer class:list={['site-footer', { 'site-footer--after-band': afterBand }]}>
+  <div class="container">
+    <div class="letter">
+      <div class="letter__body">
+        <p>UzRouter yangi xizmat, hozir beta bosqichida. Narxlar va modellar o‘zgarishi mumkin, amaldagisi shu saytda.</p>
+        <p class="letter__sign">
+          <span>Savol bo‘lsa, Telegramda yozing: <a href={site.telegramUrl}>@{site.telegramHandle}</a></span>
+          <span>Sahifa yangilangan: <time datetime={iso}>{formatDate(built.getTime())}</time></span>
+        </p>
+      </div>
+      <nav aria-label="Pastki menyu">
+        <ul class="footer-links">
+          <li><a href="/models/">Modellar</a></li>
+          <li><a href="/pricing/">Narxlar</a></li>
+          <li><a href="/docs/">Hujjatlar</a></li>
+          <li><a href="/login/">Kirish</a></li>
+          <li><a href="/register/">Ro‘yxatdan o‘tish</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>© {built.getFullYear()} UzRouter</span>
+      <span>Model nomlari egalarining savdo belgilari.</span>
+    </div>
+  </div>
+</footer>

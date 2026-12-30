@@ -1,0 +1,25 @@
+{
+  "name": "uzrouter-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate:html": "html-validate \"dist/**/*.html\""
+  },
+  "dependencies": {
+    "@fontsource/familjen-grotesk": "^6.0.2",
+    "@fontsource/ibm-plex-sans": "^6.0.2",
+    "@fontsource/jetbrains-mono": "^6.0.2",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "axe-core": "^4.14.1",
+    "html-validate": "^11.30.0",
+    "typescript": "^6.0.3"
+  }
+}

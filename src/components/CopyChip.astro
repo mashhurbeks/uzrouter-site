@@ -1,0 +1,12 @@
+---
+import CopyIcon from './CopyIcon.astro';
+interface Props { value: string; label: string }
+const { value, label } = Astro.props;
+---
+<div class="chip">
+  <code>{value}</code>
+  <button class="copy copy--paper" type="button" data-copy={value} aria-label={label}>
+    <CopyIcon />
+    <span data-copy-label>Nusxalash</span>
+  </button>
+</div>

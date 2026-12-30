@@ -1,0 +1,35 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import PriceTable from '../components/PriceTable.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { models } from '../data/models';
+import { pythonChat } from '../data/snippets';
+---
+<MarketingLayout
+  title="UzRouter modellari va narxlari: Claude, GPT, Gemini, DeepSeek, GLM, Kimi"
+  description="UzRouter orqali ishlaydigan yettita model, ularning ID lari va 1 million token uchun narxlari, rasmiy narx bilan taqqoslab."
+  current="models"
+>
+  <section class="page-hero" aria-labelledby="models-title">
+    <div class="container">
+      <h1 id="models-title">{models.length} ta model, bitta kalit</h1>
+      <p class="lead">Model ID sini <code>model</code> maydoniga yozasiz; kalit va <code>base_url</code> o‘zgarmaydi.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Modellar jadvali">
+    <div class="container">
+      <PriceTable copyIds label="Modellar, ID lar va narxlar" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="swap-title">
+    <div class="container split-note">
+      <div class="head">
+        <h2 id="swap-title">Modelni almashtirish bitta qator</h2>
+        <p><a class="link" href="/pricing/">So‘rov narxi qanday hisoblanadi</a></p>
+      </div>
+      <CodeBlock code={pythonChat('gemini-4-carbon')} lang="python" name="main.py" highlight={[10]} />
+    </div>
+  </section>
+</MarketingLayout>

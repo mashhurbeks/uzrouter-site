@@ -1,0 +1,37 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+---
+<AuthLayout title="UzRouter: ro‘yxatdan o‘tish" description="UzRouter hisobini ochish: bitta API kalit bilan Claude, GPT, Gemini va boshqa modellar.">
+  <h1>Ro‘yxatdan o‘tish</h1>
+  <p class="note"><strong>Demo.</strong> Ro‘yxatdan o‘tish hali serverga ulanmagan. Haqiqiy hisob va kalit hozircha Telegram orqali beriladi.</p>
+  <form data-auth="register" data-endpoint="" novalidate>
+    <div class="field">
+      <label for="r-name">Ism</label>
+      <input class="input" id="r-name" name="name" type="text" autocomplete="name" required aria-describedby="r-name-help" />
+      <p class="help" id="r-name-help"></p>
+    </div>
+    <div class="field">
+      <label for="r-email">Email</label>
+      <input class="input" id="r-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="r-email-help" />
+      <p class="help" id="r-email-help"></p>
+    </div>
+    <div class="field">
+      <label for="r-telegram">Telegram username <span class="opt">(ixtiyoriy)</span></label>
+      <input class="input" id="r-telegram" name="telegram" type="text" autocomplete="off" placeholder="@username" aria-describedby="r-telegram-help" />
+      <p class="help" id="r-telegram-help"></p>
+    </div>
+    <div class="field">
+      <label for="r-password">Parol</label>
+      <input class="input" id="r-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="r-password-help" />
+      <p class="help" id="r-password-help">Kamida 8 belgi.</p>
+    </div>
+    <button class="key key--primary" type="submit">Hisob yaratish</button>
+  </form>
+  <div class="auth__alt">
+    <p>Hisobingiz bormi? <a class="link" href="/login/">Kirish</a></p>
+  </div>
+</AuthLayout>
+
+<script>
+  import '../scripts/auth';
+</script>
